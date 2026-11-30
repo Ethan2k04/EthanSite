@@ -35,19 +35,62 @@ const publications = [
 <PageLayout meta={{ title: 'Home' }} highlightColor='#659EB966'>
   <div class='-mt-10 flex w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
     <link
-      href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Ma+Shan+Zheng&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&display=swap'
       rel='stylesheet'
     />
-    <section class='animate flex flex-col gap-6 md:flex-row md:items-start'>
-      <Image
-        src={avatar}
-        alt='profile'
-        class='mx-auto h-auto w-3/5 shrink-0 rounded-2xl border p-1 md:mx-0 md:w-[28%]'
-        loading='eager'
-      />
+    <section class='animate flex flex-col gap-6 md:flex-row'>
+      <div class='relative mx-auto w-3/5 shrink-0 md:mx-0 md:w-[28%] md:self-start'>
+        <div class='relative' data-denoise>
+          <Image
+            src={avatar}
+            alt='profile'
+            class='block h-auto w-full rounded-2xl border p-1'
+            loading='eager'
+          />
+          <!-- Sunglasses clips for the hover effect; the avatar is their shared first/last frame -->
+          <video
+            class='pointer-events-none absolute left-[5px] top-[5px] h-[calc(100%-10px)] w-[calc(100%-10px)] rounded-[11px] object-cover opacity-0'
+            src='/videos/wear-on-web.mp4'
+            data-glasses='on'
+            muted
+            playsinline
+            preload='auto'
+            aria-hidden='true'></video>
+          <video
+            class='pointer-events-none absolute left-[5px] top-[5px] h-[calc(100%-10px)] w-[calc(100%-10px)] rounded-[11px] object-cover opacity-0'
+            src='/videos/wear-off-web.mp4'
+            data-glasses='off'
+            muted
+            playsinline
+            preload='auto'
+            aria-hidden='true'></video>
+          <!-- Overlays stay hidden unless the denoise script below turns them on -->
+          <canvas
+            class='pointer-events-none absolute left-[5px] top-[5px] h-[calc(100%-10px)] w-[calc(100%-10px)] rounded-[11px] opacity-0 transition-opacity duration-200'
+            width='240'
+            height='320'
+            aria-hidden='true'></canvas>
+          <span
+            class='denoise-step pointer-events-none absolute bottom-3 left-3 rounded bg-black/50 px-1.5 font-mono text-xs text-white opacity-0 transition-opacity duration-200'
+            aria-hidden='true'></span>
+        </div>
+        <!-- On desktop the hint hangs below the photo without adding height, so the
+             text column can match the photo and the motto sits closer -->
+        <p class='mt-2 text-center text-xs text-muted-foreground md:absolute md:inset-x-0 md:top-full'>
+          <span class='[@media(hover:none)]:hidden'>👆 Hover over my photo</span>
+          <span class='hidden [@media(hover:none)]:inline'>👆 Tap my photo</span>
+        </p>
+      </div>
 
-      <div class='flex min-w-0 flex-1 flex-col gap-y-3'>
-        <h1 class='text-center text-3xl font-bold md:text-start'>{siteConfig.author}</h1>
+      <div class='flex min-w-0 flex-1 flex-col gap-y-3 md:justify-between'>
+        <h1 class='text-center text-3xl font-bold md:text-start'>
+          {siteConfig.author}<img
+            src='/images/name-seal.png'
+            alt='殷腾骄'
+            title='殷腾骄'
+            class='mx-auto mt-2 block size-12 md:mx-0 md:ms-4 md:mt-0 md:inline-block md:size-[1.15em] md:align-[-0.2em]'
+          />
+        </h1>
         <p class='text-center text-muted-foreground md:text-start'>
           Master's Student | MMLab@NTU |
           <a class={linkClass} href='/CV_English.pdf' target='_blank'>CV</a>
@@ -61,9 +104,8 @@ const publications = [
           <a class={linkClass} href='https://jingleishi.github.io/' target='_blank'>Prof. Jinglei Shi</a>
           and
           <a class={linkClass} href='https://triocrossing.github.io/' target='_blank'>Prof. Xi Wang</a>,
-          and I also interned at Microsoft. My research interests lie in Image/Video Generation, 3D
-          Vision, AI Agents, and Finance.
-          <span class='rounded bg-yellow-200 box-decoration-clone px-1 font-medium text-red-700'>I'm currently looking for potential PhD positions.</span>
+          and I also interned at Microsoft. My research interests lie in Image & Video Generation.
+          <span class='mt-1 block w-fit rounded bg-yellow-200 px-1 font-medium text-red-700'>I'm actively looking for PhD positions.</span>
         </p>
         <div class='flex flex-wrap justify-center gap-x-4 gap-y-2 md:justify-start'>
           <Label title='Singapore'>
@@ -117,14 +159,10 @@ const publications = [
 
     <div class='motto animate rounded-2xl border border-border bg-primary-foreground px-5 py-3'>
       <p>
-        <span class='motto-lead text-foreground'>Poetically man dwells</span>
+        <span class='motto-lead text-foreground'>The world is OOD</span>
         <span class='text-muted-foreground'>
-          on this <span class='motto-script text-primary'>earth</span>.
+          &mdash; so you must try it <span class='motto-script text-primary'>yourself</span>.
         </span>
-      </p>
-      <p class='flex flex-wrap items-baseline gap-x-4'>
-        <span class='motto-zh text-muted-foreground'>人，诗意地栖居</span>
-        <span class='ms-auto text-sm text-muted-foreground'>&mdash; Martin Heidegger</span>
       </p>
     </div>
 
@@ -237,12 +275,12 @@ const publications = [
         }}
       >
         <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>Image/Video Diffusion Models and 3D Vision.</li>
+          <li>Diffusion Models and 3D Vision.</li>
         </ul>
       </Card>
       <Card
         as='a'
-        heading='Summer Intern'
+        heading='Research Intern'
         subheading='Mitacs Global Research Internship'
         date='August 2025 - November 2025'
         href='https://www.mitacs.ca/'
@@ -291,6 +329,212 @@ const publications = [
     </Section> -->
   </div>
 
+  <script>
+    // Intro animation: the avatar is "sampled" from pure Gaussian noise like a
+    // diffusion model, x_t = sqrt(abar_t) * x0 + sqrt(1 - abar_t) * eps, with a
+    // cosine schedule. At high noise a blurred x0 is used, so coarse structure
+    // shows up before fine detail. Plays on every page load.
+    const STEPS = 50 // sampler steps shown, mapped onto t = 1000 ... 0
+    // Timeline, 1 s in total: hold + denoise + pause + fade-out
+    const HOLD = 100 // ms of pure noise first
+    const DURATION = 650 // ms for the denoising trajectory
+    const PAUSE = 50 // ms on the clean frame before fading out
+    const FADE = 200 // ms, matches the overlays' duration-200 class
+    const IMAGE_WAIT = 4000 // give up if the photo has not loaded by then
+    const BLUR_FACTORS = [1, 2, 4, 8, 16] // sharp to blurry
+
+    function gaussianPool(size: number) {
+      const pool = new Float32Array(size)
+      for (let i = 0; i < size; i += 2) {
+        const r = Math.sqrt(-2 * Math.log(1 - Math.random()))
+        const theta = 2 * Math.PI * Math.random()
+        pool[i] = r * Math.cos(theta)
+        pool[i + 1] = r * Math.sin(theta)
+      }
+      return pool
+    }
+
+    // The photo at several blur levels, as RGB floats in [-1, 1]
+    function blurLevels(img: HTMLImageElement, width: number, height: number) {
+      const small = document.createElement('canvas')
+      const full = document.createElement('canvas')
+      full.width = width
+      full.height = height
+      const smallCtx = small.getContext('2d')
+      const fullCtx = full.getContext('2d', { willReadFrequently: true })
+      if (!smallCtx || !fullCtx) return null
+
+      return BLUR_FACTORS.map((factor) => {
+        small.width = Math.max(1, Math.round(width / factor))
+        small.height = Math.max(1, Math.round(height / factor))
+        smallCtx.imageSmoothingQuality = 'high'
+        smallCtx.drawImage(img, 0, 0, small.width, small.height)
+        fullCtx.imageSmoothingQuality = 'high'
+        fullCtx.clearRect(0, 0, width, height)
+        fullCtx.drawImage(small, 0, 0, width, height)
+        const rgba = fullCtx.getImageData(0, 0, width, height).data
+        const rgb = new Float32Array(width * height * 3)
+        for (let p = 0, q = 0; p < rgba.length; p += 4, q += 3) {
+          rgb[q] = rgba[p] / 127.5 - 1
+          rgb[q + 1] = rgba[p + 1] / 127.5 - 1
+          rgb[q + 2] = rgba[p + 2] / 127.5 - 1
+        }
+        return rgb
+      })
+    }
+
+    function play(img: HTMLImageElement, canvas: HTMLCanvasElement, label: HTMLElement) {
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+
+      const { width, height } = canvas
+      const size = width * height * 3
+      // Twice the frame, so every step reads a fresh window of noise
+      const noise = gaussianPool(size * 2)
+      const frame = ctx.createImageData(width, height)
+      const out = frame.data
+      for (let p = 3; p < out.length; p += 4) out[p] = 255
+
+      let levels: Float32Array[] | null = null
+
+      // t in [0, 1]; 1 is pure noise
+      const draw = (t: number) => {
+        const abar = Math.cos((t * Math.PI) / 2) ** 2
+        const a = Math.sqrt(abar)
+        const s = Math.sqrt(1 - abar)
+        const offset = Math.floor(Math.random() * size)
+
+        let sharp: Float32Array | null = null
+        let blurry: Float32Array | null = null
+        let mix = 0
+        if (levels) {
+          const level = Math.min(1, t * 1.5) * (levels.length - 1)
+          const k = Math.min(Math.floor(level), levels.length - 2)
+          sharp = levels[k]
+          blurry = levels[k + 1]
+          mix = level - k
+        }
+
+        for (let p = 0, q = 0; q < size; p += 4, q += 3) {
+          for (let c = 0; c < 3; c++) {
+            const x0 = sharp && blurry ? sharp[q + c] + (blurry[q + c] - sharp[q + c]) * mix : 0
+            const xt = a * x0 + s * noise[offset + q + c]
+            out[p + c] = (xt + 1) * 127.5 // Uint8ClampedArray clamps and rounds
+          }
+        }
+        ctx.putImageData(frame, 0, 0)
+        label.textContent = `t = ${Math.round(t * 1000)}`
+      }
+
+      const finish = () => {
+        canvas.style.opacity = '0'
+        label.style.opacity = '0'
+        setTimeout(() => {
+          canvas.remove()
+          label.remove()
+        }, FADE + 50)
+      }
+
+      draw(1)
+      canvas.style.opacity = '1'
+      label.style.opacity = '1'
+
+      const begin = performance.now()
+      let start = 0
+      let lastStep = -1
+      const tick = (now: number) => {
+        if (!levels) {
+          if (img.complete && img.naturalWidth > 0) {
+            levels = blurLevels(img, canvas.width, canvas.height)
+            if (!levels) return finish()
+            start = now + HOLD
+          } else if (now - begin > IMAGE_WAIT) {
+            return finish()
+          }
+        }
+
+        const progress = levels ? Math.min(1, Math.max(0, now - start) / DURATION) : 0
+        const step = Math.min(STEPS, Math.floor(progress * STEPS))
+        if (step !== lastStep || !levels) {
+          lastStep = step
+          draw(1 - step / STEPS)
+        }
+        if (progress < 1) requestAnimationFrame(tick)
+        else setTimeout(finish, PAUSE)
+      }
+      requestAnimationFrame(tick)
+    }
+
+    const root = document.querySelector<HTMLElement>('[data-denoise]')
+    const img = root?.querySelector('img')
+    const canvas = root?.querySelector('canvas')
+    const label = root?.querySelector<HTMLElement>('.denoise-step')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (img && canvas && label && !reduceMotion) {
+      try {
+        play(img, canvas, label)
+      } catch {
+        canvas.remove()
+        label.remove()
+      }
+    }
+  </script>
+
+  <script>
+    // Hover effect: hovering the avatar puts sunglasses on, leaving takes them
+    // off. A clip always plays to the end; only then is the pointer checked, so
+    // the state machine is off -> putting-on -> on -> taking-off -> off.
+    type GlassesState = 'off' | 'putting-on' | 'on' | 'taking-off'
+
+    const avatar = document.querySelector<HTMLElement>('[data-denoise]')
+    const putOn = avatar?.querySelector<HTMLVideoElement>('video[data-glasses="on"]')
+    const takeOff = avatar?.querySelector<HTMLVideoElement>('video[data-glasses="off"]')
+
+    if (avatar && putOn && takeOff) {
+      let state: GlassesState = 'off'
+      let hovering = false
+
+      // Show one clip (or none, revealing the avatar image underneath)
+      const show = (clip: HTMLVideoElement | null) => {
+        putOn.style.opacity = clip === putOn ? '1' : '0'
+        takeOff.style.opacity = clip === takeOff ? '1' : '0'
+      }
+
+      const start = (clip: HTMLVideoElement, next: GlassesState) => {
+        state = next
+        clip.currentTime = 0
+        clip
+          .play()
+          // Swap only once the clip is really playing; the previous frame stays
+          // on screen until then, and the clips share their boundary frames
+          .then(() => show(clip))
+          .catch(() => {
+            state = 'off'
+            show(null)
+          })
+      }
+
+      putOn.addEventListener('ended', () => {
+        state = 'on'
+        if (!hovering) start(takeOff, 'taking-off')
+      })
+      takeOff.addEventListener('ended', () => {
+        state = 'off'
+        show(null)
+        if (hovering) start(putOn, 'putting-on')
+      })
+
+      avatar.addEventListener('mouseenter', () => {
+        hovering = true
+        if (state === 'off') start(putOn, 'putting-on')
+      })
+      avatar.addEventListener('mouseleave', () => {
+        hovering = false
+        if (state === 'on') start(takeOff, 'taking-off')
+      })
+    }
+  </script>
+
   <style>
     .motto {
       font-family: Georgia, 'Times New Roman', serif;
@@ -307,13 +551,6 @@ const publications = [
       font-style: italic;
       font-weight: 700;
       line-height: 1;
-    }
-    .motto-zh {
-      font-family: 'Ma Shan Zheng', STKaiti, KaiTi, serif;
-      font-size: 1.3em;
-      letter-spacing: 0.12em;
-      line-height: 1.4;
-      white-space: nowrap;
     }
     :global(html:not(.dark) .cvlab-card) {
       background-image: url('/images/nankai_cvlab_logo_day.png');
